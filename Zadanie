@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>BIN-DEC Game</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e0f7fa;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+.card {
+  position: relative;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  width: 350px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+}
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+  background: #00796b;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+input {
+  padding: 10px;
+  width: 100%;
+  margin-top: 5px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+.result {
+  margin-top: 15px;
+  padding: 10px;
+  background: #f1f8e9;
+  border-radius: 10px;
+  min-height: 40px;
+}
+.score {
+  margin-top: 15px;
+  font-weight: bold;
+}
+.definitions {
+  position: absolute;
+  bottom: -120px;
+  left: 0;
+  width: 100%;
+  background: #c8e6c9;
+  padding: 10px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>BIN ⇄ DEC Gra Edukacyjna</h2>
+  <p>Podaj poprawną konwersję liczby:</p>
+  <div id="question" style="font-size: 24px; font-weight:bold; margin:10px;"></div>
+  <input id="answer" type="text" placeholder="Twoja odpowiedź">
+  <button onclick="submitAnswer()">Sprawdź</button>
+  <div class="result" id="result"></div>
+  <div class="score" id="score">Punkty: 0</div>
+  <div class="definitions">
+    <dl>
+      <dt><b>BIN</b></dt>
+      <dd>System binarny (0 i 1)</dd>
+      <dt><b>DEC</b></dt>
+      <dd>System dziesiętny (0–9)</dd>
+    </dl>
+  </div>
+</div>
+<script>
+let score = 0;
+let currentMode = '';
+let currentNumber = 0;function generateQuestion() { currentMode = Math.random() < 0.5 ? 'bin-dec' : 'dec-bin'; currentNumber = Math.floor(Math.random() * 15) + 1;
+
+const questionEl = document.getElementById('question'); const answerEl = document.getElementById('answer'); const resultEl = document.getElementById('result');
+
+if(currentMode === 'bin-dec') { questionEl.innerText = currentNumber.toString(2) + ' → ? (DEC)'; } else { questionEl.innerText = currentNumber + ' → ? (BIN)'; }
+
+answerEl.value = ''; resultEl.innerText = ''; }
+
+function submitAnswer() { const userAnswer = document.getElementById('answer').value.trim(); let correctAnswer; if(currentMode === 'bin-dec') correctAnswer = currentNumber.toString(10); else correctAnswer = currentNumber.toString(2);
+
+if(userAnswer === correctAnswer) { score += 1; document.getElementById('result').innerText = '✔ Poprawnie!'; } else { document.getElementById('result').innerText = '✖ Błąd! Poprawna odpowiedź: ' + correctAnswer; }
+
+document.getElementById('score').innerText = 'Punkty: ' + score; setTimeout(generateQuestion, 1500); }
+
+window.onload = generateQuestion; </script>
+
+</body>
+</html>
